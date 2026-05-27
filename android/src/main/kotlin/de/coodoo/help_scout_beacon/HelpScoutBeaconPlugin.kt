@@ -33,7 +33,8 @@ class HelpScoutBeaconPlugin : FlutterPlugin, HelpScoutBeaconApi {
 
   /**
    * Signs in with a Beacon user. This gives Beacon access to the user’s name, email address, and
-   * signature.
+   * signature. When a signature is provided, Beacon is switched into Secure Mode via
+   * [Beacon.login], which allows previous conversations to be retrieved across sessions.
    */
   override fun identify(beaconUser: HSBeaconUser) {
     Beacon.identify(
@@ -43,6 +44,10 @@ class HelpScoutBeaconPlugin : FlutterPlugin, HelpScoutBeaconApi {
         beaconUser.jobTitle,
         beaconUser.avatar
     )
+    val signature = beaconUser.signature
+    if (!signature.isNullOrEmpty()) {
+      Beacon.login(beaconUser.email, signature)
+    }
   }
 
   /**

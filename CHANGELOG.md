@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.6]
+
+- Add `signature` to `HSBeaconUser` to enable Help Scout Secure Mode.
+  On iOS the signature is set on `HSBeaconUser`; on Android `Beacon.login(email, signature)` is
+  called after `Beacon.identify(...)` when a signature is supplied. This allows previous
+  conversations to be retrieved when a user reopens the Beacon.
+
 ## [0.0.5]
 
 - Updating to the latest package

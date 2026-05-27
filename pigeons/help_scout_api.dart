@@ -100,6 +100,7 @@ class HSBeaconUser {
     this.company,
     this.jobTitle,
     this.avatar,
+    this.signature,
     this.attributes,
   });
 
@@ -117,6 +118,9 @@ class HSBeaconUser {
 
   /// The URL to the avatar of the current user. The max length of this value is 200 and will not be set if the absoluteString exceeds that length.
   final String? avatar;
+
+  /// The HMAC signature used to authenticate the user in Secure Mode. When provided, Beacon retrieves the user's previous conversations across sessions.
+  final String? signature;
 
   /// The attributes for the current user. These are arbitrary key/value pairs that will be sent to Help Scout to help identify the current user. You may add up to 30 different attributes.
   final Map? attributes;
