@@ -21,7 +21,8 @@ public class HelpScoutBeaconPlugin: NSObject, FlutterPlugin, HelpScoutBeaconApi 
     user.company = beaconUser.company
     user.jobTitle = beaconUser.jobTitle
     user.avatar = beaconUser.avatar != nil ? URL(string: beaconUser.avatar!) : nil
-    
+    user.signature = beaconUser.signature
+
     Beacon.HSBeacon.identify(user)
   }
 
